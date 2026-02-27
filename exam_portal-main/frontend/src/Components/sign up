@@ -1,0 +1,252 @@
+import React, { useState } from "react";
+
+// Base URL same as instructor version
+const API_BASE_URL = "http://127.0.0.1:5000/api/v1";
+
+const StudentRegistration = () => {
+    // State variables
+    const [firstName, setFirstName] = useState("");
+    const [rollNumber, setRollNumber] = useState("");
+    const [emailId, setEmailId] = useState("");
+    const [password, setPassword] = useState("");
+
+    const [error, setError] = useState("");
+    const [successMessage, setSuccessMessage] = useState("");
+
+    // --- Accessibility Speech Helper ---
+    const speak = (text) => {
+        if ("speechSynthesis" in window) {
+            const msg = new SpeechSynthesisUtterance(text);
+            msg.rate = 1;
+            msg.lang = "en-US";
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(msg);
+        }
+    };
+
+    // --- Registration Logic ---
+    const handleSignup = async () => {
+        setError("");
+        setSuccessMessage("");
+
+        if (!firstName || !rollNumber || !emailId || !password) {
+            const msg = "Please fill in all required fields.";
+            speak(msg);
+            setError(msg);
+            return;
+        }
+
+        try {
+            // Student registration endpoint
+            const endpoint = `${API_BASE_URL}/student/routes/register`;
+
+            // Required payload:
+            // first_name, roll_number, email_id, password
+            const payload = {
+                first_name: firstName,
+                roll_number: rollNumber,
+                email_id: emailId,
+                password: password
+            };
+
+            const res = await fetch(endpoint, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+            });
+
+            const data = await res.json();
+
+            if (res.ok) {
+                const msg = `Student registered successfully. Email: ${emailId}`;
+                speak(msg);
+                setSuccessMessage(msg);
+
+                // Reset fields
+                setFirstName("");
+                setRollNumber("");
+                setEmailId("");
+                setPassword("");
+            } else {
+                const errorMessage = data.message || data.error || "Registration failed.";
+                speak(errorMessage);
+                setError(errorMessage);
+            }
+        } catch (err) {
+            console.error("Signup error:", err);
+            const msg = "Server connection error. Ensure your Flask backend is running.";
+            speak(msg);
+            setError(msg);
+        }
+    };
+
+    return (
+        <>
+            <style>
+                {`
+                :root {
+                    --bg-dark: #000000;
+                    --bg-field: #1a1a1a;
+                    --color-primary: #FFD700;
+                    --color-text: #FFFFFF;
+                    --color-success: #33FF33;
+                    --color-error: #FF6666;
+                }
+
+                body {
+                    margin: 0;
+                    background-color: var(--bg-dark);
+                    color: var(--color-text);
+                    font-family: 'Inter', sans-serif;
+                    min-height: 100vh;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+
+                .signup-container {
+                    width: 100%;
+                    max-width: 480px;
+                    background: var(--bg-dark);
+                    border: 1px solid rgba(255, 215, 0, 0.4);
+                    padding: 50px 40px;
+                    border-radius: 12px;
+                    box-shadow: 0 0 25px rgba(255, 215, 0, 0.2);
+                }
+
+                .signup-container h1 {
+                    margin-bottom: 30px;
+                    font-size: 2.2rem;
+                    text-align: center;
+                    font-weight: 700;
+                    color: var(--color-primary);
+                    text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+                }
+
+                .fields {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 20px;
+                }
+
+                .fields input {
+                    height: 50px;
+                    padding: 0 15px;
+                    border-radius: 8px;
+                    border: 2px solid rgba(255, 215, 0, 0.3);
+                    background-color: var(--bg-field);
+                    color: var(--color-text);
+                    font-size: 1rem;
+                    outline: none;
+                    transition: border-color 0.2s ease;
+                }
+
+                .fields input:focus, .fields input:focus-visible {
+                    border-color: var(--color-primary);
+                    box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+                }
+
+                .signup-container button {
+                    width: 100%;
+                    padding: 14px 0;
+                    margin-top: 25px;
+                    background: linear-gradient(135deg, #ffc000 0%, var(--color-primary) 100%);
+                    color: var(--bg-dark);
+                    font-size: 1.1rem;
+                    font-weight: 600;
+                    border: none;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    transition: background 0.3s ease, transform 0.1s ease;
+                    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+                }
+
+                .signup-container button:hover {
+                    background: linear-gradient(135deg, var(--color-primary) 0%, #ffc000 100%);
+                    transform: translateY(-1px);
+                }
+
+                .message-box {
+                    padding: 12px;
+                    margin-top: 15px;
+                    border-radius: 8px;
+                    text-align: center;
+                    font-weight: 600;
+                }
+
+                .error-message {
+                    color: var(--color-error);
+                    border: 2px solid var(--color-error);
+                    background-color: rgba(255, 102, 102, 0.1);
+                }
+
+                .success-message {
+                    color: var(--color-success);
+                    border: 2px solid var(--color-success);
+                    background-color: rgba(51, 255, 51, 0.1);
+                }
+                `}
+            </style>
+
+            <div className="signup-container">
+                <h1>Student Registration</h1>
+
+                {successMessage && (
+                    <div className="message-box success-message" aria-live="polite">
+                        {successMessage}
+                    </div>
+                )}
+
+                <div className="fields">
+                    <input 
+                        type="text" 
+                        placeholder="First Name" 
+                        value={firstName}
+                        onChange={(e) => setFirstName(e.target.value)}
+                        aria-label="First Name"
+                    />
+                    <input 
+                        type="text" 
+                        placeholder="Roll Number" 
+                        value={rollNumber}
+                        onChange={(e) => setRollNumber(e.target.value)}
+                        aria-label="Roll Number"
+                    />
+                    <input 
+                        type="email" 
+                        placeholder="Email Address" 
+                        value={emailId}
+                        onChange={(e) => setEmailId(e.target.value)}
+                        aria-label="Email Address"
+                    />
+                    <input 
+                        type="password" 
+                        placeholder="Password" 
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        aria-label="Password"
+                    />
+                </div>
+
+                {error && (
+                    <p className="message-box error-message" aria-live="assertive">
+                        Error: {error}
+                    </p>
+                )}
+
+                <button 
+                    onClick={handleSignup}
+                    aria-label="Register Student"
+                >
+                    Register
+                </button>
+
+                <p style={{ marginTop: "20px", fontSize: "small", textAlign: "center", color: "#ccc" }}>
+                    Note: Registration uses endpoint: /api/v1/student/routes/register
+                </p>
+            </div>
+        </>
+    );
+};
+
+export default StudentRegistration;

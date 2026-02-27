@@ -1,0 +1,105 @@
+.exam-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #0e0e0e 0%, #1a1a1a 100%);
+  color: white;
+  padding: 1rem 2.5rem;
+  border-bottom: 2px solid goldenrod;
+  box-shadow: 0 4px 10px rgba(255, 215, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+.exam-nav-logo h1 {
+  font-size: 1.8rem;
+  color: goldenrod;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: transform 0.3s ease;
+  margin: 0;
+}
+
+.exam-nav-logo h1:hover {
+  transform: scale(1.05);
+  text-shadow: 0 0 10px goldenrod, 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.exam-nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.exam-nav-menu li {
+  display: flex;
+  align-items: center;
+}
+
+.exam-nav-menu li a {
+  position: relative;
+  text-decoration: none;
+  color: #f0f0f0;
+  font-size: 1.05rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  padding-bottom: 4px;
+  display: inline-block;
+}
+
+.exam-nav-menu li a:not(.login_btn)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: goldenrod;
+  transition: width 0.3s ease;
+}
+
+.exam-nav-menu li a:hover::after,
+.exam-nav-menu li.active a::after {
+  width: 100%;
+}
+
+.exam-nav-menu li a:hover {
+  color: goldenrod;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+}
+
+.exam-nav-menu li:focus-within {
+  outline: 2px solid goldenrod;
+  outline-offset: 4px;
+  border-radius: 5px;
+}
+
+.login_btn {
+  background: linear-gradient(135deg, #ffd700, #ffa500);
+  color: #000;
+  font-weight: bold;
+  padding: 0.55rem 1.3rem;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.login_btn:hover {
+  background: linear-gradient(135deg, #ffec80, #ffb700);
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+}

@@ -1,0 +1,70 @@
+.results-container {
+  background-color: #111;
+  color: white;
+  min-height: 80vh;
+  padding: 2rem;
+  text-align: center;
+  border-top: 2px solid goldenrod;
+}
+
+.results-title {
+  font-size: 2rem;
+  color: goldenrod;
+  margin-bottom: 2rem;
+}
+
+.results-card {
+  background-color: #1a1a1a;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 500px;
+  margin: 0 auto;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+}
+
+.score-display {
+  font-size: 1.5rem;
+  color: #ffce54;
+  margin-bottom: 1rem;
+}
+
+.result-message {
+  font-size: 1.1rem;
+  color: #ddd;
+  margin-bottom: 2rem;
+}
+
+.results-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.result-btn {
+  background-color: goldenrod;
+  color: black;
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.result-btn:hover,
+.result-btn:focus {
+  background-color: #ffce54;
+  outline: none;
+}
+
+.result-btn.secondary {
+  background-color: transparent;
+  border: 2px solid goldenrod;
+  color: goldenrod;
+}
+
+.result-btn.secondary:hover,
+.result-btn.secondary:focus {
+  background-color: goldenrod;
+  color: black;
+}

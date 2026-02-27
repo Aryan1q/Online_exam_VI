@@ -1,0 +1,9 @@
+pandas
+flask
+flask_sqlalchemy
+flask_migrate
+jinja2
+gtts 
+pydub 
+simpleaudio
+

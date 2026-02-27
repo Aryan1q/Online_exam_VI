@@ -1,0 +1,87 @@
+body {
+  background: #0f0f0f;
+  color: #f1f1f1;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.upload-container {
+  max-width: 520px;
+  margin: 100px auto;
+  background: linear-gradient(160deg, #1a1a1a, #101010);
+  padding: 50px 40px;
+  border-radius: 16px;
+  border: 1px solid rgba(246, 201, 14, 0.2);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+  text-align: center;
+  transition: all 0.3s ease-in-out;
+}
+
+.upload-container:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(246, 201, 14, 0.1);
+}
+
+.upload-container h2 {
+  font-size: 1.9rem;
+  color: #f6c90e;
+  font-weight: 700;
+  margin-bottom: 18px;
+  letter-spacing: 0.5px;
+}
+
+.upload-container p {
+  font-size: 1rem;
+  color: #cccccc;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.upload-container input[type="file"] {
+  width: 100%;
+  padding: 28px;
+  border-radius: 10px;
+  border: 2px dashed #555;
+  background-color: #1c1c1c;
+  color: #bbb;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.upload-container input[type="file"]:hover,
+.upload-container input[type="file"]:focus {
+  border-color: #f6c90e;
+  background-color: #181818;
+  outline: none;
+}
+
+.upload-container input[type="file"]::-webkit-file-upload-button {
+  background-color: #f6c90e;
+  color: #111;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.upload-container input[type="file"]::-webkit-file-upload-button:hover {
+  background-color: #ffd84d;
+  transform: translateY(-1px);
+}
+
+.upload-container .status-message {
+  margin-top: 20px;
+  color: #f6c90e;
+  font-weight: 500;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.upload-container:focus-within {
+  outline: 2px solid #f6c90e;
+  outline-offset: 5px;
+}
